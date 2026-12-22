@@ -138,18 +138,43 @@ const portfolioTranslations = {
       },
       {
         icon: "database",
-        title: "Offline & API Integration",
-        description: "Offline-first app design using Hive database, Dio HTTP client, and robust RESTful backend APIs (PHP / Laravel / MySQL)."
+        title: "Offline-First & Local Storage",
+        description: "Resilient offline-first app design using Hive local database, smart caching, Dio HTTP client, and seamless background sync."
       },
       {
         icon: "map-pin",
-        title: "Maps & Mobile Features",
-        description: "Google Maps integration, Geolocation, In-App Purchases, device media/camera APIs, and app store release workflows."
+        title: "Maps & Device Features",
+        description: "Google Maps integration, real-time geolocation, geocoding, background services, and native device camera/media APIs."
       },
       {
         icon: "bot",
         title: "AI Integration",
         description: "Smart AI assistants, LLM integration, OpenAI/Gemini APIs, prompt engineering, and intelligent features in mobile apps."
+      },
+      {
+        icon: "server",
+        title: "Scalable Backend & APIs",
+        description: "Robust RESTful backend services using PHP, Laravel, and MySQL with clean API design, relational schemas, and cloud integrations."
+      },
+      {
+        icon: "shield-check",
+        title: "Security & Authentication",
+        description: "End-to-end app security with JWT/OAuth2, Firebase Auth, encrypted local storage, role-based access, and secure API communication."
+      },
+      {
+        icon: "credit-card",
+        title: "Payment & Monetization Systems",
+        description: "Seamless checkout and revenue flows using Stripe, SSLCommerz, In-App Purchases, subscriptions, and server-verified webhooks."
+      },
+      {
+        icon: "gauge",
+        title: "Performance, Testing & CI/CD",
+        description: "60fps UI profiling, unit and widget testing, automated build pipelines, and streamlined Google Play & App Store deployments."
+      },
+      {
+        icon: "palette",
+        title: "UI/UX & Design Systems",
+        description: "Figma-to-Flutter pixel-perfect precision, custom micro-animations, responsive layouts, and adaptive dark/light theming."
       }
     ],
     services: [
@@ -646,18 +671,43 @@ const portfolioTranslations = {
       },
       {
         icon: "database",
-        title: "অফলাইন ও ব্যাকএন্ড ইন্টিগ্রেশন",
-        description: "Hive ডাটাবেসের সাহায্যে অফলাইন-ফার্স্ট অ্যাপ ডিজাইন এবং শক্তিশালী RESTful API হ্যান্ডলিং।"
+        title: "অফলাইন-ফার্স্ট ও লোকাল স্টোরেজ",
+        description: "Hive লোকাল ডাটাবেস, স্মার্ট ক্যাশিং, Dio HTTP ক্লায়েন্ট এবং ব্যাকগ্রাউন্ড ডাটা সিঙ্ক সহ নির্ভরযোগ্য অফলাইন-ফার্স্ট অ্যাপ ডিজাইন।"
       },
       {
         icon: "map-pin",
         title: "ম্যাপস ও ডিভাইস ফিচার",
-        description: "গুগল ম্যাপস নেভিগেশন, ইন-অ্যাপ পারচেস ও ডিভাইস ক্যামেরা/মিডিয়া ইন্টিগ্রেশন।"
+        description: "গুগল ম্যাপস নেভিগেশন, রিয়েল-টাইম জিওলোকেশন, ব্যাকগ্রাউন্ড সার্ভিস এবং ডিভাইস ক্যামেরা ও মিডিয়া API ইন্টিগ্রেশন।"
       },
       {
         icon: "bot",
         title: "AI ইন্টিগ্রেশন",
         description: "স্মার্ট এআই অ্যাসিস্ট্যান্ট, OpenAI/Gemini API এবং ইন্টেলিজেন্ট ফিচার মোবাইল অ্যাপে যুক্ত করা।"
+      },
+      {
+        icon: "server",
+        title: "স্কেলেবল ব্যাকএন্ড ও API",
+        description: "PHP, Laravel এবং MySQL ভিত্তিক শক্তিশালী RESTful API, রিলেশনাল ডাটাবেস ডিজাইন এবং স্কেলেবল ক্লাউড ইন্টিগ্রেশন।"
+      },
+      {
+        icon: "shield-check",
+        title: "সিকিউরিটি ও অথেনটিকেশন",
+        description: "JWT/OAuth2, Firebase Auth, এনক্রিপ্টেড লোকাল স্টোরেজ, রোল-বেজড অ্যাক্সেস এবং নিরাপদ API কমিউনিকেশন।"
+      },
+      {
+        icon: "credit-card",
+        title: "পেমেন্ট ও মনিটাইজেশন সিস্টেম",
+        description: "Stripe, SSLCommerz, ইন-অ্যাপ পারচেস, সাবস্ক্রিপশন এবং সার্ভার-ভেরিফায়েড ওয়েবহাউক সহ নিরাপদ পেমেন্ট ফ্লো।"
+      },
+      {
+        icon: "gauge",
+        title: "পারফরম্যান্স, টেস্টিং ও CI/CD",
+        description: "60fps UI অপটিমাইজেশন, ইউনিট ও উইজেট টেস্টিং এবং স্বয়ংক্রিয় Google Play ও App Store রিলিজ পাইপলাইন।"
+      },
+      {
+        icon: "palette",
+        title: "UI/UX ও ডিজাইন সিস্টেম",
+        description: "Figma থেকে পিক্সেল-পারফেক্ট ফ্ল্যাটার UI, কাস্টম অ্যানিমেশন, রেসপন্সিভ লেআউট এবং ডার্ক/লাইট থিমিং।"
       }
     ],
     services: [
