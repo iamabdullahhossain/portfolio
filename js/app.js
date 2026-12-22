@@ -364,23 +364,82 @@ function renderServices() {
 }
 
 // Tech Stack Matrix
-function renderTechStack() {
+let activeTechCategory = 'all';
+
+function getTechLevelMeta(level) {
+  const normalized = String(level || '').toLowerCase();
+  if (normalized === 'expert') return { cls: 'level-expert', dots: 3 };
+  if (normalized === 'advanced') return { cls: 'level-advanced', dots: 2 };
+  return { cls: 'level-intermediate', dots: 1 };
+}
+
+function renderTechStack(categoryFilter = activeTechCategory) {
   const container = document.getElementById('tech-matrix-grid');
+  const filterBar = document.getElementById('tech-filter-bar');
   if (!container || !portfolioData.techStack) return;
 
-  container.innerHTML = portfolioData.techStack.map(cat => `
+  activeTechCategory = categoryFilter || 'all';
+  const categories = portfolioData.techStack;
+  const allLabel = portfolioData.sections?.techFilterAll || 'All';
+
+  if (filterBar) {
+    filterBar.innerHTML = [
+      `<button type="button" class="tech-filter-btn ${activeTechCategory === 'all' ? 'active' : ''}" data-tech-cat="all" role="tab" aria-selected="${activeTechCategory === 'all'}">
+        <i data-lucide="layers"></i>
+        <span>${allLabel}</span>
+      </button>`,
+      ...categories.map(cat => {
+        const catId = cat.id || cat.category;
+        const isActive = activeTechCategory === catId;
+        return `
+          <button type="button" class="tech-filter-btn ${isActive ? 'active' : ''}" data-tech-cat="${catId}" role="tab" aria-selected="${isActive}">
+            <i data-lucide="${cat.icon || 'code-2'}"></i>
+            <span>${cat.category}</span>
+          </button>
+        `;
+      })
+    ].join('');
+
+    filterBar.querySelectorAll('.tech-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-tech-cat') || 'all';
+        renderTechStack(selected);
+      });
+    });
+  }
+
+  const visibleCategories = activeTechCategory === 'all'
+    ? categories
+    : categories.filter(cat => (cat.id || cat.category) === activeTechCategory);
+
+  container.classList.toggle('is-filtered', activeTechCategory !== 'all');
+
+  container.innerHTML = visibleCategories.map(cat => `
     <div class="tech-category-card">
-      <h3 class="tech-category-title">
-        <i data-lucide="code-2"></i> ${cat.category}
-      </h3>
+      <div class="tech-category-header">
+        <h3 class="tech-category-title">
+          <i data-lucide="${cat.icon || 'code-2'}"></i>
+          <span>${cat.category}</span>
+        </h3>
+        <span class="tech-category-count">${cat.skills.length}</span>
+      </div>
       <div class="tech-badges-wrapper">
-        ${cat.skills.map(skill => `
-          <div class="tech-badge">
-            <i data-lucide="${skill.icon}"></i>
-            <span>${skill.name}</span>
-            <span class="tech-level">${skill.level}</span>
-          </div>
-        `).join('')}
+        ${cat.skills.map(skill => {
+          const meta = getTechLevelMeta(skill.level);
+          const dotsHtml = [1, 2, 3]
+            .map(i => `<span class="tech-dot ${i <= meta.dots ? 'filled' : ''}"></span>`)
+            .join('');
+          return `
+            <div class="tech-badge ${meta.cls}">
+              <i data-lucide="${skill.icon}"></i>
+              <span class="tech-name">${skill.name}</span>
+              <span class="tech-level ${meta.cls}">
+                <span class="tech-dots" aria-hidden="true">${dotsHtml}</span>
+                ${skill.level}
+              </span>
+            </div>
+          `;
+        }).join('')}
       </div>
     </div>
   `).join('');

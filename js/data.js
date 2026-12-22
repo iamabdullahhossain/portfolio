@@ -64,6 +64,7 @@ const portfolioTranslations = {
       techTag: "Skills & Arsenal",
       techTitle: "Tech Stack & <span>Matrix</span>",
       techSubtitle: "A curated list of frameworks, state management tools, and libraries I use daily.",
+      techFilterAll: "All",
       
       projectsTag: "Portfolio Showcase",
       projectsTitle: "Featured <span>Projects</span>",
@@ -209,44 +210,75 @@ const portfolioTranslations = {
     ],
     techStack: [
       {
-        category: "Core Mobile Development",
+        id: "mobile",
+        category: "Mobile Engineering",
+        icon: "smartphone",
         skills: [
           { name: "Flutter Development", level: "Expert", icon: "smartphone" },
           { name: "Dart Programming", level: "Expert", icon: "code" },
-          { name: "Android Development", level: "Advanced", icon: "smartphone" },
-          { name: "Object-Oriented Programming (OOP)", level: "Expert", icon: "layers" }
+          { name: "Android (Java & Kotlin)", level: "Advanced", icon: "cpu" },
+          { name: "iOS Deployment & Xcode", level: "Advanced", icon: "tablet" },
+          { name: "OOP & SOLID Principles", level: "Expert", icon: "layers" }
         ]
       },
       {
+        id: "architecture",
         category: "State & Architecture",
+        icon: "layers",
         skills: [
           { name: "Riverpod", level: "Expert", icon: "git-branch" },
           { name: "GetX", level: "Expert", icon: "zap" },
           { name: "Provider", level: "Advanced", icon: "box" },
-          { name: "Go Router", level: "Advanced", icon: "compass" },
-          { name: "Feature-First & Layered Arch", level: "Expert", icon: "layers" },
-          { name: "MVC & MVVM Design Patterns", level: "Expert", icon: "cpu" }
+          { name: "GoRouter", level: "Advanced", icon: "compass" },
+          { name: "Clean Architecture (Feature-First)", level: "Expert", icon: "layers" },
+          { name: "MVC & MVVM Patterns", level: "Expert", icon: "layout-grid" }
         ]
       },
       {
-        category: "Local Storage & Backend",
+        id: "backend",
+        category: "Backend & Databases",
+        icon: "server",
         skills: [
-          { name: "Hive (Local DB)", level: "Expert", icon: "database" },
-          { name: "Offline-First Design", level: "Expert", icon: "hard-drive" },
-          { name: "PHP & Laravel", level: "Intermediate", icon: "server" },
-          { name: "MySQL Database", level: "Intermediate", icon: "database" },
-          { name: "REST API Integration & Dio", level: "Expert", icon: "send" }
+          { name: "PHP & Laravel", level: "Advanced", icon: "server" },
+          { name: "MySQL Database", level: "Advanced", icon: "database" },
+          { name: "REST APIs & Dio HTTP", level: "Expert", icon: "send" },
+          { name: "Hive (Local DB)", level: "Expert", icon: "hard-drive" },
+          { name: "Offline-First Sync", level: "Expert", icon: "refresh-cw" }
         ]
       },
       {
-        category: "Services & Integrations",
+        id: "realtime-ai",
+        category: "Real-Time, Cloud & AI",
+        icon: "sparkles",
         skills: [
-          { name: "Firebase Auth & Realtime", level: "Expert", icon: "shield-check" },
-          { name: "FCM Push Notifications", level: "Expert", icon: "bell" },
-          { name: "Real-time Chat & Pusher", level: "Expert", icon: "message-square" },
+          { name: "Firebase (Auth, Firestore, FCM)", level: "Expert", icon: "flame" },
+          { name: "Pusher & WebSockets", level: "Expert", icon: "message-square" },
+          { name: "OpenAI & Gemini LLM APIs", level: "Advanced", icon: "bot" },
+          { name: "Google ML Kit", level: "Advanced", icon: "scan-face" }
+        ]
+      },
+      {
+        id: "payments-security",
+        category: "Payments, Maps & Security",
+        icon: "shield-check",
+        skills: [
           { name: "Google Maps & Geolocation", level: "Expert", icon: "map-pin" },
-          { name: "In-App Purchases & Subscriptions", level: "Advanced", icon: "credit-card" },
-          { name: "Git, Postman, Android Studio, Xcode", level: "Expert", icon: "terminal" }
+          { name: "Stripe & SSLCommerz", level: "Advanced", icon: "credit-card" },
+          { name: "In-App Purchases & Subscriptions", level: "Advanced", icon: "wallet" },
+          { name: "JWT, OAuth2 & RBAC", level: "Advanced", icon: "lock" },
+          { name: "Encrypted Local Storage", level: "Advanced", icon: "key-round" }
+        ]
+      },
+      {
+        id: "devops",
+        category: "DevOps, Testing & Tooling",
+        icon: "terminal",
+        skills: [
+          { name: "Git & GitHub Actions (CI/CD)", level: "Advanced", icon: "git-commit" },
+          { name: "Play Store & App Store Releases", level: "Expert", icon: "rocket" },
+          { name: "Postman & API Debugging", level: "Expert", icon: "terminal" },
+          { name: "Unit & Widget Testing", level: "Advanced", icon: "check-circle-2" },
+          { name: "Figma-to-Flutter UI", level: "Expert", icon: "palette" }
         ]
       }
     ],
@@ -597,6 +629,7 @@ const portfolioTranslations = {
       techTag: "দক্ষতা ও টেকনোলজি",
       techTitle: "টেক স্ট্যাক ও <span>ম্যাট্রিক্স</span>",
       techSubtitle: "দৈনন্দিন কাজে ব্যবহৃত ফ্রেমওয়ার্ক, স্টেট ম্যানেজমেন্ট টুলস ও লাইব্রেরিসমূহ।",
+      techFilterAll: "সবগুলো",
       
       projectsTag: "পোর্টফোলিও শোকেস",
       projectsTitle: "বাস্তবায়িত <span>প্রজেক্টসমূহ</span>",
@@ -742,44 +775,75 @@ const portfolioTranslations = {
     ],
     techStack: [
       {
-        category: "কোর মোবাইল ডেভেলপমেন্ট",
+        id: "mobile",
+        category: "মোবাইল ইঞ্জিনিয়ারিং",
+        icon: "smartphone",
         skills: [
           { name: "Flutter Development", level: "Expert", icon: "smartphone" },
           { name: "Dart Programming", level: "Expert", icon: "code" },
-          { name: "Android Development", level: "Advanced", icon: "smartphone" },
-          { name: "OOP & Clean Code", level: "Expert", icon: "layers" }
+          { name: "Android (Java & Kotlin)", level: "Advanced", icon: "cpu" },
+          { name: "iOS Deployment & Xcode", level: "Advanced", icon: "tablet" },
+          { name: "OOP & SOLID Principles", level: "Expert", icon: "layers" }
         ]
       },
       {
-        category: "স্টেট ম্যানেজমেন্ট ও আর্কিটেকচার",
+        id: "architecture",
+        category: "স্টেট ও আর্কিটেকচার",
+        icon: "layers",
         skills: [
           { name: "Riverpod", level: "Expert", icon: "git-branch" },
           { name: "GetX", level: "Expert", icon: "zap" },
           { name: "Provider", level: "Advanced", icon: "box" },
-          { name: "Go Router", level: "Advanced", icon: "compass" },
-          { name: "Clean Architecture", level: "Expert", icon: "layers" },
-          { name: "MVC & MVVM Patterns", level: "Expert", icon: "cpu" }
+          { name: "GoRouter", level: "Advanced", icon: "compass" },
+          { name: "Clean Architecture (Feature-First)", level: "Expert", icon: "layers" },
+          { name: "MVC & MVVM Patterns", level: "Expert", icon: "layout-grid" }
         ]
       },
       {
-        category: "লোকাল স্টোরেজ ও ব্যাকএন্ড",
+        id: "backend",
+        category: "ব্যাকএন্ড ও ডেটাবেস",
+        icon: "server",
         skills: [
-          { name: "Hive (Local DB)", level: "Expert", icon: "database" },
-          { name: "Offline-First Design", level: "Expert", icon: "hard-drive" },
-          { name: "PHP & Laravel", level: "Intermediate", icon: "server" },
-          { name: "MySQL Database", level: "Intermediate", icon: "database" },
-          { name: "REST API & Dio", level: "Expert", icon: "send" }
+          { name: "PHP & Laravel", level: "Advanced", icon: "server" },
+          { name: "MySQL Database", level: "Advanced", icon: "database" },
+          { name: "REST APIs & Dio HTTP", level: "Expert", icon: "send" },
+          { name: "Hive (Local DB)", level: "Expert", icon: "hard-drive" },
+          { name: "Offline-First Sync", level: "Expert", icon: "refresh-cw" }
         ]
       },
       {
-        category: "সার্ভিস ও ইন্টিগ্রেশন",
+        id: "realtime-ai",
+        category: "রিয়েল-টাইম, ক্লাউড ও AI",
+        icon: "sparkles",
         skills: [
-          { name: "Firebase Auth & Realtime", level: "Expert", icon: "shield-check" },
-          { name: "FCM Push Notifications", level: "Expert", icon: "bell" },
-          { name: "Real-time Chat & Pusher", level: "Expert", icon: "message-square" },
+          { name: "Firebase (Auth, Firestore, FCM)", level: "Expert", icon: "flame" },
+          { name: "Pusher & WebSockets", level: "Expert", icon: "message-square" },
+          { name: "OpenAI & Gemini LLM APIs", level: "Advanced", icon: "bot" },
+          { name: "Google ML Kit", level: "Advanced", icon: "scan-face" }
+        ]
+      },
+      {
+        id: "payments-security",
+        category: "পেমেন্ট, ম্যাপস ও সিকিউরিটি",
+        icon: "shield-check",
+        skills: [
           { name: "Google Maps & Geolocation", level: "Expert", icon: "map-pin" },
-          { name: "In-App Purchases", level: "Advanced", icon: "credit-card" },
-          { name: "Git, Postman, Android Studio", level: "Expert", icon: "terminal" }
+          { name: "Stripe & SSLCommerz", level: "Advanced", icon: "credit-card" },
+          { name: "In-App Purchases & Subscriptions", level: "Advanced", icon: "wallet" },
+          { name: "JWT, OAuth2 & RBAC", level: "Advanced", icon: "lock" },
+          { name: "Encrypted Local Storage", level: "Advanced", icon: "key-round" }
+        ]
+      },
+      {
+        id: "devops",
+        category: "ডেভঅপস, টেস্টিং ও টুলিং",
+        icon: "terminal",
+        skills: [
+          { name: "Git & GitHub Actions (CI/CD)", level: "Advanced", icon: "git-commit" },
+          { name: "Play Store & App Store Releases", level: "Expert", icon: "rocket" },
+          { name: "Postman & API Debugging", level: "Expert", icon: "terminal" },
+          { name: "Unit & Widget Testing", level: "Advanced", icon: "check-circle-2" },
+          { name: "Figma-to-Flutter UI", level: "Expert", icon: "palette" }
         ]
       }
     ],

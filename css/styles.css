@@ -1436,10 +1436,61 @@ body.light-theme .hero-particles-canvas {
 /* --------------------------------------------------------------------------
    8. Tech Stack Matrix
    -------------------------------------------------------------------------- */
+.tech-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.tech-filter-btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.tech-filter-btn i,
+.tech-filter-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tech-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.tech-filter-btn.active {
+  background: var(--accent-yellow);
+  color: #000000;
+  font-weight: 700;
+  border-color: var(--accent-yellow);
+  box-shadow: 0 4px 16px var(--accent-yellow-glow);
+}
+
 .tech-matrix-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  gap: 1.75rem;
+}
+
+.tech-matrix-grid.is-filtered {
+  grid-template-columns: 1fr;
+  max-width: 780px;
+  margin: 0 auto;
 }
 
 .tech-category-card {
@@ -1447,50 +1498,125 @@ body.light-theme .hero-particles-canvas {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.75rem;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.tech-category-card:hover {
+  border-color: rgba(255, 199, 0, 0.28);
+}
+
+.tech-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .tech-category-title {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   color: var(--accent-yellow);
 }
 
+.tech-category-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 199, 0, 0.12);
+  color: var(--accent-yellow);
+  border: 1px solid rgba(255, 199, 0, 0.25);
+}
+
 .tech-badges-wrapper {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 .tech-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 0.85rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-primary);
   transition: all var(--transition-fast);
 }
 
+.tech-badge i,
+.tech-badge svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
 .tech-badge:hover {
   background: rgba(255, 199, 0, 0.08);
-  border-color: rgba(255, 199, 0, 0.3);
+  border-color: rgba(255, 199, 0, 0.35);
   color: var(--accent-yellow);
+  transform: translateY(-1px);
 }
 
 .tech-level {
-  font-size: 0.7rem;
-  padding: 0.15rem 0.4rem;
-  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  background: rgba(255, 255, 255, 0.07);
   border-radius: 4px;
   color: var(--text-muted);
+}
+
+.tech-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tech-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.tech-level.level-expert .tech-dot.filled {
+  background: var(--accent-yellow);
+}
+
+.tech-level.level-expert {
+  color: var(--accent-yellow);
+  background: rgba(255, 199, 0, 0.12);
+}
+
+.tech-level.level-advanced .tech-dot.filled {
+  background: #38bdf8;
+}
+
+.tech-level.level-advanced {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.tech-level.level-intermediate .tech-dot.filled {
+  background: #10b981;
+}
+
+.tech-level.level-intermediate {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
 }
 
 /* --------------------------------------------------------------------------
@@ -4423,6 +4549,23 @@ body.light-theme .service-feature-item {
 }
 
 /* 8. Tech Stack Matrix */
+body.light-theme .tech-filter-btn {
+  background: #ffffff;
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+body.light-theme .tech-filter-btn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+body.light-theme .tech-filter-btn.active {
+  background: var(--accent-yellow);
+  color: #000000;
+  border-color: var(--accent-yellow);
+}
+
 body.light-theme .tech-category-card {
   background: #ffffff;
   border: 1px solid var(--border-subtle);
@@ -4431,6 +4574,12 @@ body.light-theme .tech-category-card {
 
 body.light-theme .tech-category-title {
   color: var(--accent-yellow-hover);
+}
+
+body.light-theme .tech-category-count {
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.3);
 }
 
 body.light-theme .tech-badge {
@@ -4445,9 +4594,35 @@ body.light-theme .tech-badge:hover {
   color: #b45309;
 }
 
-body.light-theme .tech-level {
-  background: #e2e8f0;
-  color: var(--text-secondary);
+body.light-theme .tech-dot {
+  background: rgba(15, 23, 42, 0.15);
+}
+
+body.light-theme .tech-level.level-expert {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+body.light-theme .tech-level.level-expert .tech-dot.filled {
+  background: #d97706;
+}
+
+body.light-theme .tech-level.level-advanced {
+  background: rgba(2, 132, 199, 0.12);
+  color: #0369a1;
+}
+
+body.light-theme .tech-level.level-advanced .tech-dot.filled {
+  background: #0284c7;
+}
+
+body.light-theme .tech-level.level-intermediate {
+  background: rgba(5, 150, 105, 0.12);
+  color: #047857;
+}
+
+body.light-theme .tech-level.level-intermediate .tech-dot.filled {
+  background: #059669;
 }
 
 /* 9. Projects & Case Studies */
