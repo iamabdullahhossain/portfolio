@@ -1211,69 +1211,37 @@ async function fetchAndRenderGitHubStats() {
     document.body.appendChild(tooltip);
   }
 
-  // 3. Realistic Seed Pattern Generator (Matches 797 contributions)
-  const weeks = 52;
-  const daysPerWeek = 7;
-  const totalDays = weeks * daysPerWeek;
-  
-  // Date calculation from 52 weeks ago to today
-  const startDate = new Date();
-  startDate.setDate(startDate.getDate() - totalDays);
-
-  const initialDays = [];
-  let totalContrib = 0;
-
-  // Authentic seed distribution for realistic developer activity
-  const seedPattern = [
-    0, 0, 1, 2, 0, 3, 0,  1, 0, 2, 4, 1, 0, 0,  0, 0, 2, 3, 1, 0, 1,  2, 0, 1, 3, 0, 2, 0,
-    3, 1, 4, 2, 0, 1, 0,  1, 0, 3, 5, 2, 1, 0,  0, 2, 1, 4, 3, 0, 1,  2, 1, 0, 3, 2, 1, 0,
-    1, 3, 4, 2, 1, 0, 0,  0, 2, 1, 3, 4, 2, 1,  3, 0, 2, 4, 1, 0, 0,  2, 1, 3, 5, 4, 2, 1,
-    4, 2, 1, 3, 5, 3, 2,  1, 3, 2, 4, 2, 1, 0,  0, 1, 4, 3, 2, 0, 1,  2, 4, 3, 5, 1, 2, 0,
-    3, 2, 1, 4, 3, 2, 1,  1, 0, 3, 4, 2, 1, 0,  2, 3, 1, 5, 4, 2, 1,  0, 2, 3, 4, 1, 0, 0,
-    1, 4, 2, 3, 5, 2, 1,  3, 1, 2, 4, 3, 0, 0,  2, 0, 3, 4, 2, 1, 0,  1, 3, 2, 5, 4, 2, 1,
-    4, 2, 3, 1, 4, 3, 2,  0, 1, 4, 3, 2, 1, 0,  2, 3, 1, 4, 5, 2, 1,  3, 2, 4, 1, 3, 2, 0,
-    1, 0, 3, 2, 4, 1, 0,  2, 4, 1, 3, 5, 2, 1,  0, 2, 4, 3, 2, 1, 0,  1, 3, 2, 4, 5, 2, 1,
-    3, 1, 0, 2, 4, 3, 1,  2, 4, 3, 5, 2, 1, 0,  1, 0, 3, 4, 2, 1, 0,  0, 2, 1, 3, 4, 2, 1,
-    3, 2, 4, 5, 1, 0, 0,  1, 3, 2, 4, 3, 2, 1,  2, 4, 1, 5, 3, 2, 0,  0, 1, 3, 4, 2, 1, 0,
-    2, 3, 4, 2, 5, 3, 1,  1, 0, 2, 4, 3, 2, 1,  3, 2, 4, 5, 1, 2, 0,  0, 2, 3, 4, 2, 1, 0,
-    1, 4, 2, 5, 3, 2, 1,  3, 1, 4, 2, 4, 3, 0,  2, 3, 1, 4, 5, 2, 1,  0, 1, 3, 2, 4, 1, 0,
-    2, 4, 3, 5, 2, 1, 0,  1, 3, 2, 4, 5, 3, 2,  0, 2, 4, 3, 1, 2, 0,  4, 2, 3, 5, 4, 2, 1
-  ];
-
-  for (let i = 0; i < totalDays; i++) {
-    const d = new Date(startDate);
-    d.setDate(d.getDate() + i);
-    const lvl = seedPattern[i % seedPattern.length] || 0;
-    
-    // Scale count realistically based on level
-    let count = 0;
-    if (lvl === 1) count = 1 + (i % 2);
-    else if (lvl === 2) count = 3 + (i % 2);
-    else if (lvl === 3) count = 5 + (i % 3);
-    else if (lvl === 4) count = 8 + (i % 4);
-    else if (lvl === 5) count = 12 + (i % 6);
-
-    totalContrib += count;
-    initialDays.push({ date: d, count, lvl });
+  // 3. Render helper with Sun-Sat column alignment & local date parsing
+  function parseLocalDate(isoDate) {
+    if (!isoDate) return new Date();
+    const parts = isoDate.split('-').map(Number);
+    if (parts.length === 3 && parts.every(n => !Number.isNaN(n))) {
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+    return new Date(isoDate);
   }
 
-  // Render cells immediately
   function renderCells(days) {
     matrixEl.innerHTML = '';
-    days.forEach(day => {
+    days.forEach((day, idx) => {
       const box = document.createElement('div');
       box.className = `gh-box lvl-${day.lvl}`;
-      
+
+      // Align the first cell to its actual day of week (0 = Sun .. 6 = Sat)
+      if (idx === 0) {
+        box.style.gridRowStart = String(day.date.getDay() + 1);
+      }
+
       const dateStr = day.date.toLocaleDateString('en-US', {
         month: 'short',
         day: 'numeric',
         year: 'numeric'
       });
-      const label = day.count === 0 
+      const label = day.count === 0
         ? `No contributions on ${dateStr}`
         : `${day.count} contribution${day.count === 1 ? '' : 's'} on ${dateStr}`;
 
-      box.addEventListener('mouseenter', (e) => {
+      box.addEventListener('mouseenter', () => {
         tooltip.textContent = label;
         tooltip.classList.add('active');
         const rect = box.getBoundingClientRect();
@@ -1289,51 +1257,81 @@ async function fetchAndRenderGitHubStats() {
     });
   }
 
-  renderCells(initialDays);
-  if (countEl) countEl.textContent = '797';
-
-  // 4. Async live sync with GitHub SVG data if available
+  // 4. Fetch real-time GitHub contribution data (CORS-enabled JSON API)
   try {
-    const res = await fetch(`https://ghchart.rshah.org/39d353/${username}`);
+    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`, {
+      cache: 'no-store'
+    });
     if (res.ok) {
-      const svgText = await res.text();
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(svgText, 'image/svg+xml');
-      const rects = doc.querySelectorAll('rect[data-count]');
+      const payload = await res.json();
+      const contributions = Array.isArray(payload?.contributions) ? payload.contributions : [];
 
-      if (rects && rects.length > 0) {
-        let liveTotal = 0;
-        const liveDays = [];
-
-        rects.forEach(rect => {
-          const count = parseInt(rect.getAttribute('data-count') || '0', 10);
-          const dateStr = rect.getAttribute('data-date');
-          const date = dateStr ? new Date(dateStr) : new Date();
-          const fill = (rect.getAttribute('fill') || '').toLowerCase();
-
-          liveTotal += count;
-          let lvl = 0;
-          if (count > 0 && count < 3) lvl = 1;
-          else if (count >= 3 && count < 6) lvl = 2;
-          else if (count >= 6 && count < 10) lvl = 3;
-          else if (count >= 10 && count < 15) lvl = 4;
-          else if (count >= 15) lvl = 5;
-
-          liveDays.push({ date, count, lvl });
+      if (contributions.length > 0) {
+        const liveDays = contributions.map(item => {
+          const date = parseLocalDate(item.date);
+          const count = Number(item.count) || 0;
+          const lvl = Math.max(0, Math.min(4, Number(item.level) || 0));
+          return { date, count, lvl };
         });
 
-        if (liveDays.length >= 300) {
-          renderCells(liveDays);
-          if (countEl && liveTotal > 0) {
-            countEl.textContent = liveTotal.toLocaleString();
+        const liveTotal = typeof payload?.total?.lastYear === 'number'
+          ? payload.total.lastYear
+          : liveDays.reduce((sum, d) => sum + d.count, 0);
+
+        // Update month labels from the actual end date returned by GitHub
+        if (monthsEl && liveDays.length > 0) {
+          const endDate = liveDays[liveDays.length - 1].date;
+          const endMonthIdx = endDate.getMonth();
+          const syncedMonths = [];
+          for (let i = 11; i >= 0; i--) {
+            syncedMonths.push(monthNames[(endMonthIdx - i + 12) % 12]);
           }
+          monthsEl.innerHTML = syncedMonths.map(m => `<span>${m}</span>`).join('');
         }
+
+        renderCells(liveDays);
+        if (countEl) {
+          countEl.textContent = liveTotal.toLocaleString();
+        }
+        return;
       }
     }
   } catch (err) {
-    // Graceful fallback to rich seed pattern
-    console.debug('GitHub SVG fetch fallback:', err);
+    console.warn('Live GitHub contributions fetch failed, using fallback:', err);
   }
+
+  // 5. Fallback seed pattern only if the live API is unreachable
+  const weeks = 52;
+  const daysPerWeek = 7;
+  const totalDays = weeks * daysPerWeek;
+  const startDate = new Date();
+  startDate.setDate(startDate.getDate() - totalDays);
+
+  const fallbackDays = [];
+  let fallbackTotal = 0;
+
+  const seedPattern = [
+    0, 0, 1, 2, 0, 3, 0,  1, 0, 2, 4, 1, 0, 0,  0, 0, 2, 3, 1, 0, 1,  2, 0, 1, 3, 0, 2, 0,
+    3, 1, 4, 2, 0, 1, 0,  1, 0, 3, 4, 2, 1, 0,  0, 2, 1, 4, 3, 0, 1,  2, 1, 0, 3, 2, 1, 0,
+    1, 3, 4, 2, 1, 0, 0,  0, 2, 1, 3, 4, 2, 1,  3, 0, 2, 4, 1, 0, 0,  2, 1, 3, 4, 4, 2, 1
+  ];
+
+  for (let i = 0; i < totalDays; i++) {
+    const d = new Date(startDate);
+    d.setDate(d.getDate() + i);
+    const lvl = seedPattern[i % seedPattern.length] || 0;
+    let count = 0;
+    if (lvl === 1) count = 1 + (i % 2);
+    else if (lvl === 2) count = 3 + (i % 2);
+    else if (lvl === 3) count = 5 + (i % 3);
+    else if (lvl === 4) count = 8 + (i % 4);
+
+    fallbackTotal += count;
+    fallbackDays.push({ date: d, count, lvl });
+  }
+
+  renderCells(fallbackDays);
+  if (countEl) countEl.textContent = fallbackTotal.toLocaleString();
 }
 
 /* --------------------------------------------------------------------------
