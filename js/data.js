@@ -119,62 +119,62 @@ const portfolioTranslations = {
       {
         icon: "smartphone",
         title: "Flutter & Mobile Apps",
-        description: "High-performance cross-platform Flutter applications with pixel-perfect UI implementation and clean layered architecture."
+        description: "Fast cross-platform apps with pixel-perfect UI and clean code."
       },
       {
         icon: "code",
-        title: "Object-Oriented Programming",
-        description: "Writing maintainable, scalable, and reusable code adhering to SOLID principles and OOP design patterns."
+        title: "OOP & Design Patterns",
+        description: "Maintainable, reusable code built on SOLID principles."
       },
       {
         icon: "zap",
         title: "Real-Time Systems",
-        description: "Real-time chat, Pusher integration, WebSocket streaming, and instant push notification systems (Firebase Cloud Messaging)."
+        description: "Live chat, Pusher, WebSockets, and instant FCM notifications."
       },
       {
         icon: "layers",
         title: "Clean Architecture",
-        description: "Feature-first & layered architectures using Riverpod, GetX, Provider, MVC, and MVVM design patterns."
+        description: "Feature-first apps with Riverpod, GetX, Provider, and MVVM."
       },
       {
         icon: "database",
-        title: "Offline-First & Local Storage",
-        description: "Resilient offline-first app design using Hive local database, smart caching, Dio HTTP client, and seamless background sync."
+        title: "Offline & Local Storage",
+        description: "Offline-first Hive storage, Dio caching, and background sync."
       },
       {
         icon: "map-pin",
-        title: "Maps & Device Features",
-        description: "Google Maps integration, real-time geolocation, geocoding, background services, and native device camera/media APIs."
+        title: "Maps & Device APIs",
+        description: "Google Maps, geolocation, background services, and camera APIs."
       },
       {
         icon: "bot",
         title: "AI Integration",
-        description: "Smart AI assistants, LLM integration, OpenAI/Gemini APIs, prompt engineering, and intelligent features in mobile apps."
+        description: "Smart assistants powered by OpenAI and Gemini LLM APIs."
       },
       {
         icon: "server",
         title: "Scalable Backend & APIs",
-        description: "Robust RESTful backend services using PHP, Laravel, and MySQL with clean API design, relational schemas, and cloud integrations."
+        description: "RESTful PHP, Laravel, and MySQL services with cloud sync."
       },
       {
         icon: "shield-check",
-        title: "Security & Authentication",
-        description: "End-to-end app security with JWT/OAuth2, Firebase Auth, encrypted local storage, role-based access, and secure API communication."
+        title: "Security & Auth",
+        description: "JWT/OAuth2, Firebase Auth, RBAC, and encrypted local storage."
       },
       {
         icon: "credit-card",
-        title: "Payment & Monetization Systems",
-        description: "Seamless checkout and revenue flows using Stripe, SSLCommerz, In-App Purchases, subscriptions, and server-verified webhooks."
+        title: "Payments & Billing",
+        description: "Stripe, SSLCommerz, In-App Purchases, and verified webhooks."
       },
       {
         icon: "gauge",
-        title: "Performance, Testing & CI/CD",
-        description: "60fps UI profiling, unit and widget testing, automated build pipelines, and streamlined Google Play & App Store deployments."
+        title: "Performance & CI/CD",
+        description: "60fps profiling, automated tests, and Play/App Store releases."
       },
       {
         icon: "palette",
         title: "UI/UX & Design Systems",
-        description: "Figma-to-Flutter pixel-perfect precision, custom micro-animations, responsive layouts, and adaptive dark/light theming."
+        description: "Figma-to-Flutter precision, motion, and dark/light theming."
       }
     ],
     services: [
@@ -652,62 +652,62 @@ const portfolioTranslations = {
       {
         icon: "smartphone",
         title: "ফ্ল্যাটার ও মোবাইল অ্যাপস",
-        description: "পিক্সেল-পারফেক্ট UI এবং ক্লিন আর্কিটেকচার সহ হাই-পারফরম্যান্স ক্রস-প্ল্যাটফর্ম ফ্ল্যাটার অ্যাপ্লিকেশন।"
+        description: "পিক্সেল-পারফেক্ট UI ও ক্লিন কোডে দ্রুত ক্রস-প্ল্যাটফর্ম অ্যাপ।"
       },
       {
         icon: "code",
-        title: "অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং",
-        description: "SOLID প্রিন্সিপাল ও ডিজাইন প্যাটার্ন মেনে সহজে মেইনটেইনেবল এবং ক্লিন কোড লেখা।"
+        title: "OOP ও ডিজাইন প্যাটার্ন",
+        description: "SOLID প্রিন্সিপাল মেনে মেইনটেইনেবল ও রিউজেবল কোড।"
       },
       {
         icon: "zap",
         title: "রিয়েল-টাইম সিস্টেম",
-        description: "রিয়েল-টাইম লাইভ চ্যাট, Pusher ইন্টিগ্রেশন, ওয়েবসকেট ও ইনস্ট্যান্ট পুশ নোটিফিকেশন সিস্টেম।"
+        description: "লাইভ চ্যাট, Pusher, ওয়েবসকেট ও FCM পুশ নোটিফিকেশন।"
       },
       {
         icon: "layers",
         title: "ক্লিন আর্কিটেকচার",
-        description: "Riverpod, GetX, Provider, MVC ও MVVM প্যাটার্ন নির্ভর ফিচার-ফার্স্ট আর্কিটেকচার।"
+        description: "Riverpod, GetX, Provider ও MVVM-নির্ভর ফিচার-ফার্স্ট গঠন।"
       },
       {
         icon: "database",
-        title: "অফলাইন-ফার্স্ট ও লোকাল স্টোরেজ",
-        description: "Hive লোকাল ডাটাবেস, স্মার্ট ক্যাশিং, Dio HTTP ক্লায়েন্ট এবং ব্যাকগ্রাউন্ড ডাটা সিঙ্ক সহ নির্ভরযোগ্য অফলাইন-ফার্স্ট অ্যাপ ডিজাইন।"
+        title: "অফলাইন ও লোকাল স্টোরেজ",
+        description: "Hive ডাটাবেস, Dio ক্যাশিং এবং ব্যাকগ্রাউন্ড ডাটা সিঙ্ক।"
       },
       {
         icon: "map-pin",
-        title: "ম্যাপস ও ডিভাইস ফিচার",
-        description: "গুগল ম্যাপস নেভিগেশন, রিয়েল-টাইম জিওলোকেশন, ব্যাকগ্রাউন্ড সার্ভিস এবং ডিভাইস ক্যামেরা ও মিডিয়া API ইন্টিগ্রেশন।"
+        title: "ম্যাপস ও ডিভাইস API",
+        description: "গুগল ম্যাপস, জিওলোকেশন, ব্যাকগ্রাউন্ড সার্ভিস ও ক্যামেরা API।"
       },
       {
         icon: "bot",
         title: "AI ইন্টিগ্রেশন",
-        description: "স্মার্ট এআই অ্যাসিস্ট্যান্ট, OpenAI/Gemini API এবং ইন্টেলিজেন্ট ফিচার মোবাইল অ্যাপে যুক্ত করা।"
+        description: "OpenAI ও Gemini LLM API যুক্ত স্মার্ট এআই ফিচার।"
       },
       {
         icon: "server",
         title: "স্কেলেবল ব্যাকএন্ড ও API",
-        description: "PHP, Laravel এবং MySQL ভিত্তিক শক্তিশালী RESTful API, রিলেশনাল ডাটাবেস ডিজাইন এবং স্কেলেবল ক্লাউড ইন্টিগ্রেশন।"
+        description: "PHP, Laravel ও MySQL ভিত্তিক RESTful API ও ক্লাউড সিঙ্ক।"
       },
       {
         icon: "shield-check",
         title: "সিকিউরিটি ও অথেনটিকেশন",
-        description: "JWT/OAuth2, Firebase Auth, এনক্রিপ্টেড লোকাল স্টোরেজ, রোল-বেজড অ্যাক্সেস এবং নিরাপদ API কমিউনিকেশন।"
+        description: "JWT/OAuth2, Firebase Auth, RBAC ও এনক্রিপ্টেড স্টোরেজ।"
       },
       {
         icon: "credit-card",
-        title: "পেমেন্ট ও মনিটাইজেশন সিস্টেম",
-        description: "Stripe, SSLCommerz, ইন-অ্যাপ পারচেস, সাবস্ক্রিপশন এবং সার্ভার-ভেরিফায়েড ওয়েবহাউক সহ নিরাপদ পেমেন্ট ফ্লো।"
+        title: "পেমেন্ট ও বিলিং",
+        description: "Stripe, SSLCommerz, ইন-অ্যাপ পারচেস ও ভেরিফায়েড ওয়েবহাউক।"
       },
       {
         icon: "gauge",
-        title: "পারফরম্যান্স, টেস্টিং ও CI/CD",
-        description: "60fps UI অপটিমাইজেশন, ইউনিট ও উইজেট টেস্টিং এবং স্বয়ংক্রিয় Google Play ও App Store রিলিজ পাইপলাইন।"
+        title: "পারফরম্যান্স ও CI/CD",
+        description: "60fps প্রোফাইলিং, অটোমেটেড টেস্ট ও স্টোর রিলিজ পাইপলাইন।"
       },
       {
         icon: "palette",
         title: "UI/UX ও ডিজাইন সিস্টেম",
-        description: "Figma থেকে পিক্সেল-পারফেক্ট ফ্ল্যাটার UI, কাস্টম অ্যানিমেশন, রেসপন্সিভ লেআউট এবং ডার্ক/লাইট থিমিং।"
+        description: "Figma-টু-Flutter UI, অ্যানিমেশন ও ডার্ক/লাইট থিমিং।"
       }
     ],
     services: [
